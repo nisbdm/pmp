@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PM POSHAN Mid-Day Meal MIS 2026-27 — GHPS Karlakoppa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;600;700&family=Baloo+Tamma+2:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #14532d;
+      --accent: #b45309;
+      --border: #334155;
+      --muted: #475569;
+      --soft: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Anek Kannada", sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+    }
+
+    /* Collapsible 3-line toolbar */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mini {
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .menu-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .toolbar-drawer {
+      display: none;
+      position: fixed;
+      top: 48px;
+      right: 14px;
+      z-index: 60;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+      padding: 12px;
+      width: 260px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-drawer.open { display: flex; }
+
+    .toolbar-drawer button {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .toolbar-drawer button.primary-btn {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* A4 Portrait Sheet */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      background: #ffffff;
+      padding: 12mm 12mm 14mm;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-family: "Baloo Tamma 2", "Anek Kannada", sans-serif;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    .header .sub {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .meta-box {
+      border: 1px solid #94a3b8;
+      padding: 5px 7px;
+      border-radius: 4px;
+    }
+
+    .meta-box label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meta-box input, .meta-box select {
+      width: 100%;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: transparent;
+      outline: none;
+    }
+
+    .norms-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+    }
+
+    .norms-bar .meta-box input {
+      color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 4px 5px;
+      text-align: center;
+    }
+
+    th {
+      color: var(--primary);
+      font-weight: 700;
+      background: var(--soft);
+    }
+
+    td input {
+      width: 100%;
+      border: none;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.8rem;
+      background: transparent;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .summary-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-size: 0.84rem;
+    }
+
+    .summary-card .k { color: var(--muted); font-size: 0.76rem; }
+    .summary-card .v { color: var(--primary); font-weight: 700; font-size: 1.05rem; margin-top: 2px; }
+
+    .sign-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    @media (max-width: 820px) {
+      .sheet { width: 100%; min-height: auto; margin: 0; padding: 10px; }
+      .meta-grid, .norms-bar, .summary-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar-wrap, .toolbar-drawer, .no-print { display: none !important; }
+      .sheet { width: 100%; margin: 0; padding: 6mm; box-shadow: none; }
+      @page { size: A4 portrait; margin: 8mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar-wrap">
+    <div class="brand-mini">MDM 2026-27 — GHPS Karlakoppa</div>
+    <button class="menu-btn" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </div>
+
+  <div class="toolbar-drawer" id="toolbarDrawer">
+    <button class="primary-btn" onclick="window.print()">Print A4 Report</button>
+    <button onclick="addRow()">+ Add Attendance Day</button>
+    <button onclick="exportCSV()">Export MIS CSV</button>
+    <button onclick="saveLocal()">Save to Browser</button>
+    <button onclick="resetDemo()">Reset Sample Rows</button>
+  </div>
+
+  <main class="sheet">
+    <div class="header">
+      <h1>ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ</h1>
+      <div class="sub">PM POSHAN Mid-Day Meal MIS Report (2026–27) — ಬಾದಾಮಿ ತಾಲೂಕು, ಬಾಗಲಕೋಟೆ ಜಿಲ್ಲೆ</div>
+    </div>
+
+    <section class="meta-grid">
+      <div class="meta-box">
+        <label>Month / Year</label>
+        <input id="monthYear" value="ಡಿಸೆಂಬರ್ 2026" />
+      </div>
+      <div class="meta-box">
+        <label>Funding Head</label>
+        <select id="fundingHead" onchange="recalc()">
+          <option value="GOVT">GOVT</option>
+          <option value="APF">APF</option>
+        </select>
+      </div>
+      <div class="meta-box">
+        <label>Cluster / Block</label>
+        <input id="blockName" value="ಬಾದಾಮಿ (Badami)" />
+      </div>
+      <div class="meta-box">
+        <label>School Code</label>
+        <input id="schoolCode" value="GHPS-KLP-2026" />
+      </div>
+    </section>
+
+    <section class="norms-bar">
+      <div class="meta-box">
+        <label>Rice Norm (g/child)</label>
+        <input type="number" id="riceNorm" value="150" step="1" oninput="recalc()" />
+      </div>
+      <div class="meta-box">
+        <label>Oil Norm (g/child)</label>
+        <input type="number" id="oilNorm" value="5" step="0.5" oninput="recalc()" />
+      </div>
+      <div class="meta-box">
+        <label>Cooking Cost Rate (₹/child)</label>
+        <input type="number" id="costRate" value="6.19" step="0.01" oninput="recalc()" />
+      </div>
+      <div class="meta-box">
+        <label>Rice Rate (₹/kg)</label>
+        <input type="number" id="riceRate" value="3.00" step="0.1" oninput="recalc()" />
+      </div>
+    </section>
+
+    <table id="mdmTable">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Class 1–5</th>
+          <th>Class 6–8</th>
+          <th>Total Meals</th>
+          <th>Rice (kg)</th>
+          <th>Oil (g)</th>
+          <th>Cost (₹)</th>
+          <th class="no-print">Del</th>
+        </tr>
+      </thead>
+      <tbody id="mdmBody"></tbody>
+    </table>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="k">Total Meals Served</div>
+        <div class="v" id="sumMeals">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="k">Total Rice Consumed</div>
+        <div class="v" id="sumRice">0.00 kg</div>
+      </div>
+      <div class="summary-card">
+        <div class="k">Estimated Cooking Cost</div>
+        <div class="v" id="sumCost">₹0.00</div>
+      </div>
+    </section>
+
+    <div class="sign-row">
+      <div>Cooking Agency / SDMC</div>
+      <div>Head Master, GHPS Karlakoppa</div>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "mdm_ghps_karlakoppa_2026_27";
+    const menuToggle = document.getElementById("menuToggle");
+    const drawer = document.getElementById("toolbarDrawer");
+    const tbody = document.getElementById("mdmBody");
+
+    menuToggle.addEventListener("click", () => drawer.classList.toggle("open"));
+    document.addEventListener("click", (e) => {
+      if (!drawer.contains(e.target) && e.target !== menuToggle) drawer.classList.remove("open");
+    });
+
+    function addRow(data = { date: "", c15: 0, c68: 0 }) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" value="${data.date}" placeholder="DD-MM-YYYY" oninput="recalc()" /></td>
+        <td><input type="number" min="0" value="${data.c15}" oninput="recalc()" /></td>
+        <td><input type="number" min="0" value="${data.c68}" oninput="recalc()" /></td>
+        <td class="meals">0</td>
+        <td class="rice">0.00</td>
+        <td class="oil">0</td>
+        <td class="cost">0.00</td>
+        <td class="no-print"><button onclick="this.closest('tr').remove(); recalc();" style="border:none;background:none;color:#b91c1c;font-weight:700;cursor:pointer;">×</button></td>
+      `;
+      tbody.appendChild(tr);
+      recalc();
+    }
+
+    function recalc() {
+      const riceNorm = parseFloat(document.getElementById("riceNorm").value) || 0;
+      const oilNorm = parseFloat(document.getElementById("oilNorm").value) || 0;
+      const costRate = parseFloat(document.getElementById("costRate").value) || 0;
+
+      let totalMeals = 0, totalRice = 0, totalCost = 0;
+
+      [...tbody.querySelectorAll("tr")].forEach((tr) => {
+        const inputs = tr.querySelectorAll("input");
+        const c15 = parseFloat(inputs[1].value) || 0;
+        const c68 = parseFloat(inputs[2].value) || 0;
+        const meals = c15 + c68;
+        const riceKg = (meals * riceNorm) / 1000;
+        const oilG = meals * oilNorm;
+        const cost = meals * costRate;
+
+        tr.querySelector(".meals").textContent = meals;
+        tr.querySelector(".rice").textContent = riceKg.toFixed(2);
+        tr.querySelector(".oil").textContent = oilG.toFixed(0);
+        tr.querySelector(".cost").textContent = cost.toFixed(2);
+
+        totalMeals += meals;
+        totalRice += riceKg;
+        totalCost += cost;
+      });
+
+      document.getElementById("sumMeals").textContent = totalMeals;
+      document.getElementById("sumRice").textContent = `${totalRice.toFixed(2)} kg`;
+      document.getElementById("sumCost").textContent = `₹${totalCost.toFixed(2)}`;
+    }
+
+    function saveLocal() {
+      const rows = [...tbody.querySelectorAll("tr")].map((tr) => {
+        const inputs = tr.querySelectorAll("input");
+        return { date: inputs[0].value, c15: inputs[1].value, c68: inputs[2].value };
+      });
+      const payload = {
+        monthYear: document.getElementById("monthYear").value,
+        fundingHead: document.getElementById("fundingHead").value,
+        riceNorm: document.getElementById("riceNorm").value,
+        oilNorm: document.getElementById("oilNorm").value,
+        costRate: document.getElementById("costRate").value,
+        riceRate: document.getElementById("riceRate").value,
+        rows
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      alert("Saved locally in browser.");
+    }
+
+    function exportCSV() {
+      const lines = ["Date,Class 1-5,Class 6-8,Total Meals,Rice (kg),Oil (g),Cost (INR)"];
+      [...tbody.querySelectorAll("tr")].forEach((tr) => {
+        const inputs = tr.querySelectorAll("input");
+        const cells = tr.querySelectorAll("td");
+        lines.push([
+          inputs[0].value, inputs[1].value, inputs[2].value,
+          cells[3].textContent, cells[4].textContent, cells[5].textContent, cells[6].textContent
+        ].join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "MDM_2026-27_GHPS_Karlakoppa.csv";
+      a.click();
+    }
+
+    function resetDemo() {
+      tbody.innerHTML = "";
+      [
+        { date: "01-12-2026", c15: 68, c68: 42 },
+        { date: "02-12-2026", c15: 70, c68: 44 },
+        { date: "03-12-2026", c15: 66, c68: 41 }
+      ].forEach(addRow);
+    }
+
+    (function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const p = JSON.parse(saved);
+          document.getElementById("monthYear").value = p.monthYear || "ಡಿಸೆಂಬರ್ 2026";
+          document.getElementById("fundingHead").value = p.fundingHead || "GOVT";
+          document.getElementById("riceNorm").value = p.riceNorm || 150;
+          document.getElementById("oilNorm").value = p.oilNorm || 5;
+          document.getElementById("costRate").value = p.costRate || 6.19;
+          document.getElementById("riceRate").value = p.riceRate || 3.0;
+          (p.rows || []).forEach(addRow);
+          if (!tbody.children.length) resetDemo();
+          return;
+        } catch (_) {}
+      }
+      resetDemo();
+    })();
+  </script>
+</body>
+</html>
